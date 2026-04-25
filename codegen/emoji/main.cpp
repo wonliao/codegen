@@ -22,6 +22,9 @@ int main(int argc, char *argv[]) {
 		? std::make_unique<QGuiApplication>(argc, argv)
 		: std::make_unique<QCoreApplication>(argc, argv);
 	const auto options = codegen::emoji::parseOptions();
+	if (options.dataPath.isEmpty() || options.replacesPath.isEmpty()) {
+		return -1;
+	}
 	codegen::emoji::Generator generator(options);
 	return generator.generate();
 }
